@@ -15,6 +15,9 @@ app.use(express.json({ limit: "10mb" }));
 app.use(express.static("public", {
     dotfiles: "deny"
 }));
+app.get("/", (req, res) => {
+    res.sendFile(__dirname + "/public/index.html");
+});
 
 // Resume analysis API
 app.post("/api/analyze", async (req, res) => {
